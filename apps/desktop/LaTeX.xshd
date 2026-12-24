@@ -1,0 +1,10 @@
+<SyntaxDefinition name="LaTeX" extensions=".tex;.bib" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Command" foreground="#9DC8FF"/>
+  <Color name="Comment" foreground="#83A68A"/>
+  <Color name="Brace" foreground="#E9B97E"/>
+  <RuleSet>
+    <Span color="Comment" begin="%" />
+    <Rule color="Command">\\[A-Za-z@]+\*?</Rule>
+    <Rule color="Brace">[{}]</Rule>
+  </RuleSet>
+</SyntaxDefinition>

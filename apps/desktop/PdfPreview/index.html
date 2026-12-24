@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://prism-document.local; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; worker-src 'self' blob:">
+  <title>Vista previa</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="pdfjs/web/pdf_viewer.css">
+  <link rel="stylesheet" href="preview.css">
+  <script type="module" src="preview.mjs"></script>
+</head>
+<body>
+  <header id="controls" aria-label="Controles del PDF">
+    <button id="previous" title="Página anterior" aria-label="Página anterior">‹</button>
+    <input id="page" type="number" min="1" value="1" aria-label="Número de página">
+    <span id="total"></span>
+    <button id="next" title="Página siguiente" aria-label="Página siguiente">›</button>
+    <button id="zoomOut" title="Reducir" aria-label="Reducir">−</button>
+    <button id="zoomIn" title="Ampliar" aria-label="Ampliar">+</button>
+    <button id="fit" title="Ajustar al ancho">Ajustar</button>
+    <span id="hint">Selecciona texto para ir al código</span>
+  </header>
+  <div id="container" role="main" tabindex="0" aria-label="Vista previa del PDF">
+    <div id="viewer" class="pdfViewer"></div>
+  </div>
+  <p id="error" role="status" hidden></p>
+</body>
+</html>

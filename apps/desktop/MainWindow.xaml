@@ -1,0 +1,199 @@
+﻿<Window x:Class="PrismLocal.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Prism Local" Height="900" Width="1500" MinHeight="680" MinWidth="1050"
+        WindowStartupLocation="CenterScreen" Background="#0B1018" Foreground="#E5EAF1"
+        FontFamily="Segoe UI" FontSize="13">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Panel" Color="#111925" />
+        <SolidColorBrush x:Key="PanelRaised" Color="#172230" />
+        <SolidColorBrush x:Key="BorderLine" Color="#263342" />
+        <SolidColorBrush x:Key="Muted" Color="#8C9AAA" />
+        <SolidColorBrush x:Key="Accent" Color="#79B8A2" />
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#D8E0E9" />
+            <Setter Property="Background" Value="#172230" />
+            <Setter Property="BorderBrush" Value="#2A3948" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="buttonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="buttonBorder" Property="Background" Value="#223142" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="buttonBorder" Property="Background" Value="#293C4E" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="buttonBorder" Property="Opacity" Value="0.55" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="QuietButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Padding" Value="8,5" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="26" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#0E151F" BorderBrush="{StaticResource BorderLine}" BorderThickness="0,0,0,1">
+            <Grid Margin="14,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="18" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="24" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="12" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="8" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <Border Width="28" Height="28" VerticalAlignment="Center" CornerRadius="7" Background="#23463F"><TextBlock Text="P" Foreground="#A9DEC9" FontWeight="Bold" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                <TextBlock Grid.Column="2" Text="PRISM LOCAL" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="12" />
+                <Rectangle Grid.Column="4" Width="1" Height="22" Fill="{StaticResource BorderLine}" />
+                <TextBlock Grid.Column="6" Text="Proyecto_UDP" VerticalAlignment="Center" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="8" Text="Windows · Local" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                <Button Grid.Column="10" Content="⚙ Ajustes" Click="Settings_Click" Style="{StaticResource QuietButton}" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftPaneColumn" Width="258" />
+                <ColumnDefinition x:Name="LeftSplitterColumn" Width="5" />
+                <ColumnDefinition Width="*" MinWidth="440" />
+                <ColumnDefinition x:Name="RightSplitterColumn" Width="5" />
+                <ColumnDefinition x:Name="PdfPaneColumn" Width="420" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{StaticResource Panel}" BorderBrush="{StaticResource BorderLine}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="50" /><RowDefinition Height="42" /><RowDefinition Height="*" /><RowDefinition Height="1" /><RowDefinition Height="230" /></Grid.RowDefinitions>
+                    <Grid Margin="14,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="PROYECTO" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Content="＋" Style="{StaticResource QuietButton}" ToolTip="Crear proyecto (próximo hito)" />
+                        <Button Grid.Column="2" Content="‹" Style="{StaticResource QuietButton}" ToolTip="Contraer explorador" Click="ToggleLeftPanel_Click" />
+                    </Grid>
+                    <Grid Grid.Row="1" Margin="10,4">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Button Content="Archivos" Background="#223142" BorderBrush="#34485B" />
+                        <Button Grid.Column="1" Content="Conversaciones" Style="{StaticResource QuietButton}" Click="ShowConversations_Click" />
+                    </Grid>
+                    <Grid Grid.Row="2" Margin="10,8,10,10">
+                        <Grid.RowDefinitions><RowDefinition Height="36" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                        <Border Background="#0D141D" BorderBrush="{StaticResource BorderLine}" BorderThickness="1" CornerRadius="5" Padding="8,0">
+                            <DockPanel><TextBlock Text="⌕" Foreground="{StaticResource Muted}" FontSize="17" VerticalAlignment="Center" Margin="0,0,7,0" /><TextBox x:Name="FileSearchBox" Background="Transparent" BorderThickness="0" Foreground="#D8E0E9" VerticalContentAlignment="Center" Text="Buscar archivos" GotKeyboardFocus="Search_GotFocus" TextChanged="FileSearch_TextChanged" /></DockPanel>
+                        </Border>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+                            <StackPanel x:Name="FileList">
+                                <TextBlock Text="⌄  Proyecto_UDP" Foreground="#BCC8D5" FontWeight="SemiBold" Margin="3,5,0,7" />
+                                <Button Tag="main.tex" Content="  ▤  main.tex" HorizontalContentAlignment="Left" Background="#203238" BorderBrush="#2D5048" Margin="0,1" Click="File_Click" />
+                                <Button Tag="bibliografia.bib" Content="  ▤  bibliografia.bib" HorizontalContentAlignment="Left" Style="{StaticResource QuietButton}" Margin="0,1" Click="File_Click" />
+                                <TextBlock Text="⌄  imagenes" Foreground="#A7B4C3" Margin="14,8,0,3" />
+                                <Button Tag="experimento.png" Content="  ▧  experimento.png" HorizontalContentAlignment="Left" Style="{StaticResource QuietButton}" Margin="10,1" Click="File_Click" />
+                                <TextBlock Text="⌄  codigo" Foreground="#A7B4C3" Margin="14,8,0,3" />
+                                <Button Tag="analisis.py" Content="  ◈  analisis.py" HorizontalContentAlignment="Left" Style="{StaticResource QuietButton}" Margin="10,1" Click="File_Click" />
+                                <Button Tag="simulacion.c" Content="  ◈  simulacion.c" HorizontalContentAlignment="Left" Style="{StaticResource QuietButton}" Margin="10,1" Click="File_Click" />
+                                <Button Tag="README.md" Content="  ▤  README.md" HorizontalContentAlignment="Left" Style="{StaticResource QuietButton}" Margin="0,1" Click="File_Click" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                    <Rectangle Grid.Row="3" Fill="{StaticResource BorderLine}" />
+                    <Grid Grid.Row="4" Margin="14,12">
+                        <Grid.RowDefinitions><RowDefinition Height="28" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                        <DockPanel><TextBlock Text="⌄" Foreground="{StaticResource Muted}" Margin="0,0,8,0" /><TextBlock Text="ESQUEMA" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center" /></DockPanel>
+                        <StackPanel Grid.Row="1" Margin="8,9,0,0">
+                            <TextBlock Text="▾  Documento" Foreground="#BBC7D3" Margin="0,4" />
+                            <TextBlock Text="   ▪  Introducción" Foreground="{StaticResource Muted}" Margin="0,4" />
+                            <TextBlock Text="   ▪  Metodología" Foreground="{StaticResource Muted}" Margin="0,4" />
+                            <TextBlock Text="      ▪  Materiales" Foreground="#738395" Margin="0,4" />
+                            <TextBlock Text="   ▪  Resultados" Foreground="{StaticResource Muted}" Margin="0,4" />
+                            <TextBlock Text="   ▪  Conclusiones" Foreground="{StaticResource Muted}" Margin="0,4" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="#111925" ShowsPreview="False" />
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions><RowDefinition Height="38" /><RowDefinition Height="*" /><RowDefinition Height="5" /><RowDefinition Height="258" /></Grid.RowDefinitions>
+                <Border Background="#101722" BorderBrush="{StaticResource BorderLine}" BorderThickness="0,0,0,1">
+                    <DockPanel LastChildFill="False">
+                        <Button x:Name="TabMain" Content="main.tex  ×" Style="{StaticResource QuietButton}" Background="#182330" Click="TabMain_Click" />
+                        <Button Content="analisis.py  ×" Style="{StaticResource QuietButton}" Click="TabPython_Click" />
+                        <Button Content="＋" Style="{StaticResource QuietButton}" ToolTip="Abrir archivo" />
+                    </DockPanel>
+                </Border>
+                <Grid Grid.Row="1" Background="#0C121A">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="48" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <TextBlock x:Name="LineNumbers" Text="1&#x0a;2&#x0a;3&#x0a;4&#x0a;5&#x0a;6&#x0a;7&#x0a;8&#x0a;9&#x0a;10&#x0a;11&#x0a;12&#x0a;13&#x0a;14&#x0a;15&#x0a;16&#x0a;17&#x0a;18&#x0a;19&#x0a;20" Foreground="#526172" TextAlignment="Right" Margin="0,18,12,0" FontFamily="Consolas" FontSize="13" LineHeight="23" />
+                    <TextBox x:Name="Editor" Grid.Column="1" Text="\documentclass{article}&#x0a;\usepackage[utf8]{inputenc}&#x0a;\usepackage{graphicx}&#x0a;\usepackage{amsmath}&#x0a;&#x0a;\title{Análisis del experimento}&#x0a;\author{Equipo de investigación}&#x0a;&#x0a;\begin{document}&#x0a;\maketitle&#x0a;&#x0a;\section{Introducción}&#x0a;Este proyecto de ejemplo estudia un sistema físico.&#x0a;&#x0a;\section{Metodología}&#x0a;Las mediciones se realizaron en condiciones controladas.&#x0a;&#x0a;\section{Resultados}&#x0a;\includegraphics[width=0.8\textwidth]{imagenes/experimento.png}&#x0a;&#x0a;\end{document}" AcceptsReturn="True" AcceptsTab="True" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Background="Transparent" BorderThickness="0" Foreground="#D3DCE7" CaretBrush="#A9DEC9" SelectionBrush="#31594D" FontFamily="Consolas" FontSize="13" Padding="8,15,12,20" />
+                </Grid>
+                <GridSplitter Grid.Row="2" Height="5" HorizontalAlignment="Stretch" Background="#111925" ShowsPreview="False" />
+                <Grid Grid.Row="3" Background="#101722">
+                    <Grid.RowDefinitions><RowDefinition Height="38" /><RowDefinition Height="*" /><RowDefinition Height="54" /></Grid.RowDefinitions>
+                    <Border BorderBrush="{StaticResource BorderLine}" BorderThickness="0,1,0,1" Padding="14,0">
+                        <DockPanel><TextBlock Text="CHAT" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center" /><TextBlock x:Name="ChatState" Text=" · Local · sin cargar" Foreground="#C6A875" VerticalAlignment="Center" Margin="8,0,0,0" /><Button DockPanel.Dock="Right" Content="＋ Nueva conversación" Click="NewConversation_Click" Style="{StaticResource QuietButton}" /></DockPanel>
+                    </Border>
+                    <ScrollViewer Grid.Row="1" x:Name="ChatScroll" VerticalScrollBarVisibility="Auto" Padding="14,10">
+                        <StackPanel x:Name="ChatMessages">
+                            <Border Background="#172230" CornerRadius="8" Padding="12" Margin="0,0,20,8" HorizontalAlignment="Left" MaxWidth="610">
+                                <StackPanel><TextBlock Text="Asistente de Prism Local" Foreground="#A9DEC9" FontWeight="SemiBold" Margin="0,0,0,5" /><TextBlock Text="Chat conectado a llama.cpp local. El modelo se cargará al enviar el primer mensaje si hay memoria suficiente. Solo texto; sin acceso a los archivos." TextWrapping="Wrap" Foreground="#D1D9E2" /></StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Border Grid.Row="2" Margin="12,4,12,9" Background="#0D141D" BorderBrush="#2A3948" BorderThickness="1" CornerRadius="7" Padding="7">
+                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <TextBox x:Name="ChatInput" Text="Pregunta sobre tu proyecto…" Background="Transparent" BorderThickness="0" Foreground="#7F8D9D" VerticalContentAlignment="Center" Padding="4" GotKeyboardFocus="ChatInput_GotFocus" KeyDown="ChatInput_KeyDown" />
+                            <Button Grid.Column="1" Content="＋" Style="{StaticResource QuietButton}" ToolTip="Adjuntar archivo (próximo hito)" />
+                            <Button x:Name="SendButton" Grid.Column="2" Content="Enviar  ↑" Background="#23463F" BorderBrush="#356657" Padding="13,6" Click="SendChat_Click" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <GridSplitter Grid.Column="3" Width="5" HorizontalAlignment="Stretch" Background="#111925" ShowsPreview="False" />
+            <Border Grid.Column="4" Background="#101722" BorderBrush="{StaticResource BorderLine}" BorderThickness="1,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="48" /><RowDefinition Height="44" /><RowDefinition Height="*" /><RowDefinition Height="34" /></Grid.RowDefinitions>
+                    <DockPanel Margin="14,0" LastChildFill="False">
+                        <TextBlock Text="VISTA PDF" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                        <Button DockPanel.Dock="Right" Content="›" Style="{StaticResource QuietButton}" ToolTip="Contraer visor PDF" Click="ToggleRightPanel_Click" />
+                    </DockPanel>
+                    <Border Grid.Row="1" Background="#131D29" BorderBrush="{StaticResource BorderLine}" BorderThickness="0,1,0,1" Padding="10,0">
+                        <DockPanel LastChildFill="False"><Button Content="⟳ Compilar" Background="#23463F" BorderBrush="#356657" Padding="11,5" ToolTip="Compilación LaTeX (próximo hito)" /><TextBlock Text="  PDF de ejemplo" Foreground="{StaticResource Muted}" VerticalAlignment="Center" /><StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"><Button Content="−" Style="{StaticResource QuietButton}" /><TextBlock Text="100%" Foreground="#ADB9C6" VerticalAlignment="Center" Margin="4,0" /><Button Content="＋" Style="{StaticResource QuietButton}" /></StackPanel></DockPanel>
+                    </Border>
+                    <Border Grid.Row="2" Background="#202B38" Padding="22">
+                        <Border Background="#FAFAF8" Padding="34,44" SnapsToDevicePixels="True">
+                            <Border.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="2" Opacity="0.3" /></Border.Effect>
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                <TextBlock Text="ANÁLISIS DEL EXPERIMENTO" Foreground="#242B32" FontSize="15" FontWeight="Bold" TextAlignment="Center" Margin="0,18,0,8" />
+                                <TextBlock Grid.Row="1" Text="Equipo de investigación" Foreground="#58616A" FontSize="10" TextAlignment="Center" />
+                                <TextBlock Grid.Row="2" Text="Resumen" Foreground="#282F36" FontSize="12" FontWeight="Bold" Margin="0,36,0,10" />
+                                <StackPanel Grid.Row="3">
+                                    <TextBlock Text="Este documento de muestra representa la vista previa del PDF compilado. La integración con archivos PDF y compilación LaTeX se implementa en el Hito 2." Foreground="#404850" FontSize="10" TextWrapping="Wrap" LineHeight="17" />
+                                    <Rectangle Height="1" Fill="#D8DADD" Margin="0,18,0,14" />
+                                    <TextBlock Text="1. Introducción" Foreground="#282F36" FontSize="11" FontWeight="Bold" Margin="0,0,0,7" />
+                                    <TextBlock Text="El objetivo de este estudio es analizar el comportamiento del sistema bajo distintas condiciones iniciales. Se registraron medidas repetidas y se compararon los resultados con el modelo teórico." Foreground="#404850" FontSize="10" TextWrapping="Wrap" LineHeight="17" />
+                                    <Rectangle Height="48" Fill="#EFF2F0" Margin="0,16,0,8" />
+                                    <TextBlock Text="Figura 1. Representación de las mediciones del sistema." Foreground="#707981" FontSize="8" TextAlignment="Center" />
+                                    <TextBlock Text="2. Metodología" Foreground="#282F36" FontSize="11" FontWeight="Bold" Margin="0,18,0,7" />
+                                    <TextBlock Text="Las observaciones se realizaron en un entorno controlado. Los datos se procesaron con un análisis reproducible." Foreground="#404850" FontSize="10" TextWrapping="Wrap" LineHeight="17" />
+                                </StackPanel>
+                                <TextBlock Grid.Row="4" Text="1" Foreground="#777F86" FontSize="9" HorizontalAlignment="Center" Margin="0,20,0,0" />
+                            </Grid>
+                        </Border>
+                    </Border>
+                    <DockPanel Grid.Row="3" Margin="14,0"><TextBlock Text="Sin documento cargado · vista de referencia" Foreground="{StaticResource Muted}" FontSize="10" VerticalAlignment="Center" /><TextBlock DockPanel.Dock="Right" Text="Página 1 de 1" Foreground="{StaticResource Muted}" FontSize="10" VerticalAlignment="Center" Margin="10,0,0,0" /></DockPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#0E151F" BorderBrush="{StaticResource BorderLine}" BorderThickness="0,1,0,0">
+            <DockPanel Margin="12,0"><TextBlock Text="●" Foreground="#79B8A2" FontSize="9" VerticalAlignment="Center" /><TextBlock x:Name="StatusMessage" Text="  Interfaz lista · sin modelo cargado" Foreground="{StaticResource Muted}" FontSize="10" VerticalAlignment="Center" /><TextBlock DockPanel.Dock="Right" Text="UTF-8    ·    LaTeX    ·    Windows" Foreground="{StaticResource Muted}" FontSize="10" VerticalAlignment="Center" /></DockPanel>
+        </Border>
+    </Grid>
+</Window>
+
